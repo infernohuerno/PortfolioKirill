@@ -100,7 +100,7 @@
   function enabled() {
     const mode = document.documentElement.dataset.motion;
     return (mode ? mode === 'on' : !reduced.matches) && !document.hidden &&
-      !document.body.matches('.arcade-playing,.modal-open') && visibleSections.size > 0;
+      !document.body.matches('.arcade-playing') && visibleSections.size > 0;
   }
   function tick(now) {
     if (!previous || now-previous >= 1000/36-1) {

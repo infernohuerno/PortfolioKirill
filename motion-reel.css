@@ -1,0 +1,144 @@
+.motion-reel {
+  position: relative;
+  min-width: 0;
+  color: #171610;
+}
+.motion-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 5 / 4;
+  touch-action: pan-y pinch-zoom;
+}
+.motion-telegram {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  right: clamp(5px, 5%, 28px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  font: 700 .87rem/1 var(--mono);
+  animation: telegram-float 5s ease-in-out infinite;
+}
+.motion-telegram .icon { width: 17px; height: 17px }
+.motion-telegram:is(:hover,:focus-visible) { color: #8a4e10; animation-play-state: paused }
+@keyframes telegram-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg) }
+  50% { transform: translate3d(-9px, -9px, 0) rotate(2deg) }
+}
+.reel-mascot {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.reel-mascot img { width: 63%; height: 81%; object-fit: contain; transition: opacity .25s ease }
+.reel-mascot canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+.reel-mascot.is-ready img,.has-clip .reel-mascot img { opacity: 0 }
+.reel-mascot.is-ready canvas {
+  opacity: 1;
+  filter: drop-shadow(1px 7px 5px #1e150829);
+}
+.reel-star {
+  position: absolute;
+  z-index: 4;
+  inset: 24% 18%;
+  border-radius: 40%;
+}
+.has-clip .reel-star { visibility: hidden; pointer-events: none }
+.reel-star:focus-visible { outline: 1px dashed #876822; outline-offset: 0 }
+.motion-screen {
+  position: absolute;
+  z-index: 2;
+  inset: 8% 0 1%;
+  visibility: hidden;
+  translate: var(--reel-drag, 0px) 0;
+  transition: visibility .42s, translate .36s cubic-bezier(.2,.8,.25,1);
+}
+.has-clip .motion-screen { visibility: visible; transition-delay: 0s }
+.motion-screen.is-dragging { transition: none }
+.motion-screen:focus-visible { outline: 1px dashed #876822; outline-offset: 3px }
+.motion-stage.has-clip { user-select: none }
+@media (pointer: fine) {
+  .has-clip .motion-screen,.has-clip .motion-card,.has-clip .motion-card * { cursor: grab }
+  .motion-screen.is-dragging,.motion-screen.is-dragging * { cursor: grabbing }
+}
+.motion-card {
+  --card-x: 50%;
+  --card-y: 51%;
+  --card-width: 51%;
+  --card-height: 96%;
+  --card-angle: 0deg;
+  --card-delay: .09s;
+  --float-x: clamp(5px, 1vw, 14px);
+  --float-y: clamp(8px, 1.5vw, 21px);
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 53%;
+  width: var(--card-width);
+  height: var(--card-height);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.10) rotate(9deg);
+  transition-property: left, top, width, height, opacity, transform;
+  transition-duration: .41s;
+  transition-timing-function: cubic-bezier(.52,.10,.32,.96);
+}
+.motion-card--previous {
+  --card-x: 16%;
+  --card-y: 43%;
+  --card-width: 29%;
+  --card-height: 66%;
+  --card-angle: -9deg;
+  --card-delay: .17s;
+}
+.motion-card--next {
+  --card-x: 84%;
+  --card-y: 61%;
+  --card-width: 29%;
+  --card-height: 66%;
+  --card-angle: 8deg;
+  --card-delay: .23s;
+}
+.motion-card:not(.motion-card--current) { filter: saturate(.9) }
+.motion-card--current { z-index: 2 }
+.motion-card[data-tracking] { z-index: 3 }
+.has-clip .motion-card {
+  left: var(--card-x);
+  top: var(--card-y);
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--card-angle));
+  transition-duration: .50s;
+  transition-timing-function: cubic-bezier(.20,.70,.27,1);
+}
+.is-unfolding.has-clip .motion-card {
+  transition-delay: var(--card-delay);
+  transition-timing-function: cubic-bezier(.13,.72,.27,1.12);
+}
+.has-clip .motion-card.is-recycling { transition: none }
+.motion-card .levitation-surface { width: 100%; height: 100% }
+.motion-image { display: block; width: 100%; height: 100%; object-fit: contain }
+.motion-screen .motion-image { filter: drop-shadow(0 8px 9px #241d1b2b) }
+.motion-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .motion-stage { aspect-ratio: 1 }
+  .motion-screen { inset: 16% 0 2% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-telegram { animation: none }
+  .motion-screen,.has-clip .motion-screen,.motion-card,.has-clip .motion-card {
+    transition: none;
+  }
+}

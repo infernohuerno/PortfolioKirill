@@ -1,0 +1,64 @@
+.levitation-item {
+  --float-x: clamp(9px,1.55vw,23px);
+  --float-y: clamp(11px,1.95vw,29px);
+  --float-turn: 5deg;
+  --float-duration: 12s;
+  --float-phase: -1.8s;
+  --pointer-x: 0px;
+  --pointer-y: 0px;
+  --pointer-axis-x: 0;
+  --pointer-axis-y: 1;
+  --pointer-tilt: 0deg;
+  --pointer-scale: 1;
+}
+.levitation-item:nth-child(6n+2) { --float-x: clamp(-25px,-1.75vw,-9px); --float-turn: -5deg; --float-duration: 14s; --float-phase: -6.2s }
+.levitation-item:nth-child(6n+3) { --float-y: clamp(-25px,-1.8vw,-10px); --float-turn: 6deg; --float-duration: 11s; --float-phase: -3.7s }
+.levitation-item:nth-child(6n+4) { --float-x: clamp(-22px,-1.5vw,-8px); --float-y: clamp(-26px,-1.9vw,-12px); --float-duration: 16s; --float-phase: -10.3s }
+.levitation-item:nth-child(6n+5) { --float-turn: -6deg; --float-duration: 13s; --float-phase: -7.6s }
+.levitation-item:nth-child(6n+6) { --float-y: clamp(-22px,-1.5vw,-10px); --float-turn: -4deg; --float-duration: 15s; --float-phase: -1s }
+
+.levitation-surface {
+  display: block;
+  translate: var(--pointer-x) var(--pointer-y);
+  rotate: var(--pointer-axis-x) var(--pointer-axis-y) 0 var(--pointer-tilt);
+  scale: var(--pointer-scale);
+  transition: translate .38s cubic-bezier(.2,.65,.3,1), rotate .42s ease-out, scale .45s cubic-bezier(.2,.65,.3,1);
+  animation: weightless var(--float-duration) ease-in-out var(--float-phase) infinite paused;
+}
+.is-floating.levitation-surface,.levitation-item.is-floating>.levitation-surface { animation-play-state: running }
+.levitation-item:has(:focus-visible)>.levitation-surface,
+body.arcade-playing .desktop-shell .levitation-surface { animation-play-state: paused }
+.levitation-item[data-tracking] { --pointer-scale: 1.055 }
+
+@keyframes weightless {
+  0%,100% {
+    transform: perspective(1000px) translate3d(calc(var(--float-x)*-.55),calc(var(--float-y)*-.4),-14px)
+      rotateX(-7deg) rotateY(-10deg) rotateZ(calc(var(--float-turn)*-.65));
+  }
+  29% {
+    transform: perspective(1000px) translate3d(calc(var(--float-x)*.75),calc(var(--float-y)*-1),22px)
+      rotateX(8deg) rotateY(5deg) rotateZ(var(--float-turn));
+  }
+  58% {
+    transform: perspective(1000px) translate3d(var(--float-x),calc(var(--float-y)*.52),-10px)
+      rotateX(5deg) rotateY(12deg) rotateZ(calc(var(--float-turn)*.26));
+  }
+  81% {
+    transform: perspective(1000px) translate3d(calc(var(--float-x)*-.08),var(--float-y),17px)
+      rotateX(-10deg) rotateY(-3deg) rotateZ(calc(var(--float-turn)*-.78));
+  }
+}
+
+.deck-card .levitation-surface { z-index: 0 }
+.deck-card[data-side="rear"] .levitation-surface,.dragging .deck-card .levitation-surface { animation-play-state: paused }
+.case-images img,.ar-gallery img { filter: drop-shadow(0 15px 17px #0008) }
+.case-figure[data-tracking],.ar-gallery .levitation-item[data-tracking] { z-index: 2 }
+.levitation-surface picture { display: block }
+
+@media (max-width: 760px) {
+  .levitation-item:nth-child(2n+1) { --float-turn: 3deg }
+  .levitation-item:nth-child(2n) { --float-turn: -3deg }
+}
+@media (prefers-reduced-motion: reduce) {
+  .levitation-surface { animation: none !important; scale: none; translate: none; rotate: none; transition: none }
+}
